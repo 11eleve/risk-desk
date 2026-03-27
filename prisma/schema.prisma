@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model WatchlistItem {
+  id        Int      @id @default(autoincrement())
+  ticker    String
+  market    String
+  name      String?
+  bucket    String
+  notes     String?
+  createdAt DateTime @default(now())
+
+  @@index([ticker, market])
+}
+
+model Event {
+  id                Int      @id @default(autoincrement())
+  source            String
+  sourceType        String
+  publishedAt       DateTime
+  headline          String
+  summary           String
+  url               String
+  rawRef            String?
+  category          String
+  primaryTicker     String?
+  relatedTickersJson String   @default("[]")
+  importanceScore   Float    @default(0)
+  createdAt         DateTime @default(now())
+
+  @@index([source, sourceType])
+  @@index([primaryTicker, publishedAt])
+}
+
+model Alert {
+  id           Int      @id @default(autoincrement())
+  ticker       String
+  severity     String
+  direction    String
+  title        String
+  thesis       String
+  evidenceJson String
+  nextSteps    String
+  status       String   @default("new")
+  score        Float
+  createdAt    DateTime @default(now())
+
+  @@index([ticker, severity, createdAt])
+}
+
+model RelatedTicker {
+  id            Int     @id @default(autoincrement())
+  ticker        String
+  relatedTicker String
+  relationType  String
+  weight        Float
+
+  @@unique([ticker, relatedTicker, relationType])
+}

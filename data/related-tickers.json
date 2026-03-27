@@ -1,0 +1,26 @@
+[
+  {
+    "ticker": "000001.SZ",
+    "relatedTicker": "600036.SH",
+    "relationType": "peer",
+    "weight": 0.9
+  },
+  {
+    "ticker": "0700.HK",
+    "relatedTicker": "3690.HK",
+    "relationType": "peer",
+    "weight": 0.8
+  },
+  {
+    "ticker": "0700.HK",
+    "relatedTicker": "9988.HK",
+    "relationType": "peer",
+    "weight": 0.8
+  },
+  {
+    "ticker": "600519.SH",
+    "relatedTicker": "000858.SZ",
+    "relationType": "peer",
+    "weight": 0.75
+  }
+]

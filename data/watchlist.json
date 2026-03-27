@@ -1,0 +1,23 @@
+[
+  {
+    "ticker": "000001.SZ",
+    "market": "SZ",
+    "bucket": "holding",
+    "name": "Ping An Bank",
+    "notes": "Core financial holding with sensitivity to funding spreads."
+  },
+  {
+    "ticker": "0700.HK",
+    "market": "HK",
+    "bucket": "watch",
+    "name": "Tencent",
+    "notes": "Platform sensitivity to policy and consumer internet flows."
+  },
+  {
+    "ticker": "600519.SH",
+    "market": "SH",
+    "bucket": "watch",
+    "name": "Kweichow Moutai",
+    "notes": "Consumption bellwether for inventory and pricing signals."
+  }
+]

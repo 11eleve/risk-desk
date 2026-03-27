@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AL-101",
+    "ticker": "000001.SZ",
+    "severity": "critical",
+    "direction": "risk",
+    "title": "Profit warning from a held financial name",
+    "thesis": "A direct exchange notice hit a holding bucket name, so the desk should review the filing same day.",
+    "status": "new",
+    "score": 96,
+    "createdAt": "2026-03-28T08:15:00+00:00",
+    "eventIds": ["EV-201"],
+    "nextSteps": ["Read the notice in full", "Compare with banking peers and margin assumptions"],
+    "evidence": "exchange_notice | CN0001"
+  },
+  {
+    "id": "AL-102",
+    "ticker": "0700.HK",
+    "severity": "high",
+    "direction": "mixed",
+    "title": "Platform policy note spills into Tencent watchlist coverage",
+    "thesis": "The signal is not outright bearish, but it is material enough to keep Tencent near the top of the desk.",
+    "status": "new",
+    "score": 67,
+    "createdAt": "2026-03-28T08:35:00+00:00",
+    "eventIds": ["EV-202"],
+    "nextSteps": ["Check peer reaction", "Decide whether this is policy noise or a lasting shift"],
+    "evidence": "news_wire | NEWS0700"
+  },
+  {
+    "id": "AL-103",
+    "ticker": "600519.SH",
+    "severity": "medium",
+    "direction": "risk",
+    "title": "Consumption note flags softer channel refill",
+    "thesis": "This is a watchlist-level warning, not a thesis break, but it is relevant for short-horizon risk control.",
+    "status": "new",
+    "score": 44,
+    "createdAt": "2026-03-28T09:00:00+00:00",
+    "eventIds": ["EV-203"],
+    "nextSteps": ["Watch peer liquor names", "Confirm with the next channel update"],
+    "evidence": "market_watch | IND-1"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EV-201",
+    "source": "exchange_notice",
+    "sourceType": "public_notice",
+    "publishedAt": "2026-03-28T08:15:00+00:00",
+    "headline": "Company issues profit warning",
+    "summary": "The board expects a year-on-year decline and cites margin pressure.",
+    "url": "https://example.com/notice/000001",
+    "category": "notice",
+    "primaryTicker": "000001.SZ",
+    "relatedTickers": ["600036.SH"],
+    "mappingNote": "Mapped from a direct ticker mention in a public notice.",
+    "importanceScore": 80
+  },
+  {
+    "id": "EV-202",
+    "source": "news_wire",
+    "sourceType": "public_news",
+    "publishedAt": "2026-03-28T08:35:00+00:00",
+    "headline": "Peer supplier sees policy headwind",
+    "summary": "A related platform name is mentioned in a broader sector note.",
+    "url": "https://example.com/news/0700",
+    "category": "news",
+    "primaryTicker": "0700.HK",
+    "relatedTickers": ["3690.HK", "9988.HK"],
+    "mappingNote": "Mapped to Tencent and peer internet platforms.",
+    "importanceScore": 50
+  },
+  {
+    "id": "EV-203",
+    "source": "market_watch",
+    "sourceType": "public_news",
+    "publishedAt": "2026-03-28T09:00:00+00:00",
+    "headline": "Regional consumption note points to slower channel refill",
+    "summary": "The event is not a filing but raises a near-term watch item for liquor names.",
+    "url": "https://example.com/news/600519",
+    "category": "industry",
+    "primaryTicker": "600519.SH",
+    "relatedTickers": ["000858.SZ"],
+    "mappingNote": "Mapped as a watchlist risk signal for premium liquor.",
+    "importanceScore": 40
+  }
+]
