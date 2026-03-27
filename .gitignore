@@ -1,0 +1,10 @@
+.worktrees/
+node_modules/
+.next/
+.env
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+.venv/
