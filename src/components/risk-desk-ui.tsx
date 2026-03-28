@@ -6,15 +6,37 @@ import type { ReactNode } from "react";
 
 type Tone = "neutral" | "low" | "medium" | "high" | "critical";
 
+function toneLabel(tone: string) {
+  if (tone === "critical") return "严重";
+  if (tone === "high") return "高";
+  if (tone === "medium") return "中";
+  if (tone === "low") return "低";
+  return tone;
+}
+
+function directionLabel(direction: string) {
+  if (direction === "risk") return "风险";
+  if (direction === "opportunity") return "机会";
+  if (direction === "mixed") return "混合";
+  return direction;
+}
+
+function statusLabel(status: string) {
+  if (status === "new") return "新预警";
+  if (status === "reviewed") return "已查看";
+  if (status === "dismissed") return "已忽略";
+  return status;
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const navItems = [
-    { href: "/", label: "Overview" },
-    { href: "/alerts", label: "Alerts" },
-    { href: "/watchlist", label: "Watchlist" },
-    { href: "/stocks/600519.SH", label: "Stock detail" },
-    { href: "/events/EV-204", label: "Event detail" },
+    { href: "/", label: "总览" },
+    { href: "/alerts", label: "预警" },
+    { href: "/watchlist", label: "自选池" },
+    { href: "/stocks/600519.SH", label: "个股详情" },
+    { href: "/events/EV-204", label: "事件详情" },
   ];
 
   return (
@@ -24,11 +46,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="topbar">
         <div>
           <div className="eyebrow">Risk Desk MVP</div>
-          <div className="topbar__title">Local-first risk monitor for A-share and Hong Kong names</div>
+          <div className="topbar__title">面向 A 股与港股的本地化风险监控台</div>
         </div>
         <div className="topbar__meta">
-          <span className="status-chip status-chip--live">Mock feed online</span>
-          <span className="status-chip">Ready for API wiring</span>
+          <span className="status-chip status-chip--live">本地数据在线</span>
+          <span className="status-chip">可继续接入 API</span>
         </div>
       </header>
       <nav className="nav">
@@ -159,29 +181,29 @@ export function AlertCard({
           </h3>
         </div>
         <div className="alert-card__meta">
-          <Badge tone={severity}>{severity}</Badge>
-          <Badge tone={direction === "risk" ? "critical" : direction === "opportunity" ? "low" : "medium"}>{direction}</Badge>
-          <span className="status-chip">{status}</span>
+          <Badge tone={severity}>{toneLabel(severity)}</Badge>
+          <Badge tone={direction === "risk" ? "critical" : direction === "opportunity" ? "low" : "medium"}>{directionLabel(direction)}</Badge>
+          <span className="status-chip">{statusLabel(status)}</span>
         </div>
       </div>
       <div className="alert-card__headline">{title}</div>
       <p className="alert-card__thesis">{thesis}</p>
       <div className="alert-card__footer">
         <div>
-          <div className="alert-card__label">Score</div>
+          <div className="alert-card__label">评分</div>
           <div className="alert-card__score">{score}</div>
         </div>
         <div>
-          <div className="alert-card__label">Created</div>
+          <div className="alert-card__label">生成时间</div>
           <div className="alert-card__value">{createdAt}</div>
         </div>
         <div>
-          <div className="alert-card__label">Alert ID</div>
+          <div className="alert-card__label">预警编号</div>
           <div className="alert-card__value">{id}</div>
         </div>
       </div>
       <div className="alert-card__section">
-        <div className="panel__eyebrow">Next steps</div>
+        <div className="panel__eyebrow">下一步</div>
         <ul className="clean-list">
           {nextSteps.map((item) => (
             <li key={item}>{item}</li>
@@ -190,11 +212,11 @@ export function AlertCard({
       </div>
       <div className="alert-card__section alert-card__section--split">
         <div>
-          <div className="panel__eyebrow">Evidence</div>
+          <div className="panel__eyebrow">证据链</div>
           <p className="muted-copy">{evidence}</p>
         </div>
         <div>
-          <div className="panel__eyebrow">Linked events</div>
+          <div className="panel__eyebrow">关联事件</div>
           <div className="chip-row">
             {eventIds.map((eventId) => (
               <Link key={eventId} href={`/events/${eventId}`} className="chip-link">

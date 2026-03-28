@@ -3,8 +3,8 @@ import { AppShell } from "@/components/risk-desk-ui";
 import "./globals.css";
 
 export const metadata = {
-  title: "Risk Desk",
-  description: "Local-first risk dashboard for A-share and Hong Kong equities.",
+  title: "风险工作台",
+  description: "面向 A 股与港股的本地化风险预警面板。",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

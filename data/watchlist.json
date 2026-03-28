@@ -3,21 +3,21 @@
     "ticker": "000001.SZ",
     "market": "SZ",
     "bucket": "holding",
-    "name": "Ping An Bank",
-    "notes": "Core financial holding with sensitivity to funding spreads."
+    "name": "平安银行",
+    "notes": "核心金融持仓，对资金成本和利差变化较为敏感。"
   },
   {
     "ticker": "0700.HK",
     "market": "HK",
     "bucket": "watch",
-    "name": "Tencent",
-    "notes": "Platform sensitivity to policy and consumer internet flows."
+    "name": "腾讯控股",
+    "notes": "对政策变化和消费互联网情绪较为敏感。"
   },
   {
     "ticker": "600519.SH",
     "market": "SH",
     "bucket": "watch",
-    "name": "Kweichow Moutai",
-    "notes": "Consumption bellwether for inventory and pricing signals."
+    "name": "贵州茅台",
+    "notes": "消费板块风向标，需要关注库存、渠道和价格信号。"
   }
 ]

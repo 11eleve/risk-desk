@@ -4,13 +4,13 @@
     "ticker": "000001.SZ",
     "severity": "critical",
     "direction": "risk",
-    "title": "Profit warning from a held financial name",
-    "thesis": "A direct exchange notice hit a holding bucket name, so the desk should review the filing same day.",
+    "title": "持仓金融股出现业绩预警",
+    "thesis": "这是一条直接命中持仓标的的公告类信号，应在当天优先复核原始披露内容。",
     "status": "new",
     "score": 96,
     "createdAt": "2026-03-28T08:15:00+00:00",
     "eventIds": ["EV-201"],
-    "nextSteps": ["Read the notice in full", "Compare with banking peers and margin assumptions"],
+    "nextSteps": ["完整阅读公告", "对比银行同业和息差假设"],
     "evidence": "exchange_notice | CN0001"
   },
   {
@@ -18,13 +18,13 @@
     "ticker": "0700.HK",
     "severity": "high",
     "direction": "mixed",
-    "title": "Platform policy note spills into Tencent watchlist coverage",
-    "thesis": "The signal is not outright bearish, but it is material enough to keep Tencent near the top of the desk.",
+    "title": "平台政策信号影响腾讯观察优先级",
+    "thesis": "这不是单边利空，但足以让腾讯重新回到桌面前列，适合继续盯后续发酵。",
     "status": "new",
     "score": 67,
     "createdAt": "2026-03-28T08:35:00+00:00",
     "eventIds": ["EV-202"],
-    "nextSteps": ["Check peer reaction", "Decide whether this is policy noise or a lasting shift"],
+    "nextSteps": ["观察可比公司反应", "判断这是短期噪音还是持续变化"],
     "evidence": "news_wire | NEWS0700"
   },
   {
@@ -32,13 +32,13 @@
     "ticker": "600519.SH",
     "severity": "medium",
     "direction": "risk",
-    "title": "Consumption note flags softer channel refill",
-    "thesis": "This is a watchlist-level warning, not a thesis break, but it is relevant for short-horizon risk control.",
+    "title": "渠道补库偏慢对白酒板块形成提示",
+    "thesis": "这还不是核心逻辑破坏，但对短周期风险控制已经有参考价值。",
     "status": "new",
     "score": 44,
     "createdAt": "2026-03-28T09:00:00+00:00",
     "eventIds": ["EV-203"],
-    "nextSteps": ["Watch peer liquor names", "Confirm with the next channel update"],
+    "nextSteps": ["继续观察白酒同业", "等待下一轮渠道跟踪确认"],
     "evidence": "market_watch | IND-1"
   }
 ]

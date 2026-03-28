@@ -1,57 +1,57 @@
-# Risk Desk
+# 风险工作台
 
-Risk Desk is a local-first MVP for personal traders tracking A-share and Hong Kong equities over a 1-10 trading day horizon. It prioritizes risk alerts, shows evidence chains, and expands into related tickers.
+风险工作台是一个面向个人交易者的本地化 MVP，覆盖 A 股和港股，聚焦 1 到 10 个交易日的风险预警、证据链展示和关联标的扩散。
 
-## What You Get
+## 当前包含的内容
 
-- A Next.js dashboard with overview, alerts, watchlist, stock detail, and event detail pages
-- Local demo data under `data/` so the app looks useful immediately
-- A Python worker that can regenerate `data/events.json` and `data/alerts.json` when Python is available
-- Shared scoring, relation, and source modules for future API wiring
-- A Prisma schema kept in the repo for the later SQLite migration path
+- 一个基于 Next.js 的网页工作台，包含总览、预警、自选池、个股详情和事件详情页面
+- 开箱即用的本地演示数据，位于 `data/` 目录
+- 一个 Python worker，在本机有 Python 时可以重新生成 `data/events.json` 和 `data/alerts.json`
+- 可继续扩展的评分、关系映射和来源模块
+- 已保留 Prisma schema，方便后续迁移到 SQLite
 
-## Quick Start
+## 快速开始
 
-1. Install dependencies:
+1. 安装依赖：
 
 ```powershell
 npm.cmd install
 ```
 
-2. Start the app:
+2. 启动项目：
 
 ```powershell
 npm.cmd run dev
 ```
 
-3. Open `http://localhost:3000`
+3. 打开 `http://localhost:3000`
 
-The dashboard will already show seeded alerts from `data/`.
+页面会直接展示 `data/` 目录中的初始预警数据。
 
-## Optional: Regenerate Demo Data
+## 可选：重新生成演示数据
 
-If Python is installed on the machine, you can refresh the local event/alert files:
+如果你的机器上安装了 Python，可以重新生成本地事件和预警文件：
 
 ```powershell
 python worker/main.py
 ```
 
-This rewrites:
+会重写以下文件：
 
 - `data/events.json`
 - `data/alerts.json`
 
-## Project Layout
+## 项目结构
 
-- `src/app`: dashboard pages
-- `src/components`: UI shell and data adapter
-- `src/lib`: shared scoring, relations, types, and source helpers
-- `worker`: Python ingestion and alert generation pipeline
-- `data`: local watchlist, related tickers, events, and alerts
-- `prisma`: future SQLite schema
+- `src/app`：页面入口
+- `src/components`：界面组件与数据适配层
+- `src/lib`：评分、关系、类型与来源模块
+- `worker`：Python 研究流水线
+- `data`：本地自选池、关联标的、事件与预警数据
+- `prisma`：后续 SQLite 迁移用的 schema
 
-## Current Limits
+## 当前限制
 
-- Watchlist editing UI is still presentation-first; the current MVP reads local files rather than a live DB
-- The worker requires a local Python runtime, which is not bundled here
-- The sandbox used during build verification blocks some child-process spawns, so `next build` could not be fully verified in-session even though TypeScript checks passed
+- 自选池编辑界面目前仍以展示为主，底层读取的是本地文件而不是在线数据库
+- worker 依赖本机 Python 运行时，当前项目没有内置 Python
+- 当前会话环境对部分子进程有限制，所以虽然 TypeScript 检查已通过，但 `next build` 没能在这个沙箱里完整验证

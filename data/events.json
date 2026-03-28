@@ -4,13 +4,13 @@
     "source": "exchange_notice",
     "sourceType": "public_notice",
     "publishedAt": "2026-03-28T08:15:00+00:00",
-    "headline": "Company issues profit warning",
-    "summary": "The board expects a year-on-year decline and cites margin pressure.",
+    "headline": "持仓金融股披露业绩预警",
+    "summary": "公司公告称同比利润承压，主要原因指向息差和利润率压力。",
     "url": "https://example.com/notice/000001",
     "category": "notice",
     "primaryTicker": "000001.SZ",
     "relatedTickers": ["600036.SH"],
-    "mappingNote": "Mapped from a direct ticker mention in a public notice.",
+    "mappingNote": "由公开公告中的直接股票代码映射得到。",
     "importanceScore": 80
   },
   {
@@ -18,13 +18,13 @@
     "source": "news_wire",
     "sourceType": "public_news",
     "publishedAt": "2026-03-28T08:35:00+00:00",
-    "headline": "Peer supplier sees policy headwind",
-    "summary": "A related platform name is mentioned in a broader sector note.",
+    "headline": "平台板块出现政策扰动信号",
+    "summary": "行业快讯中提到相关平台公司，短线情绪存在波动风险。",
     "url": "https://example.com/news/0700",
     "category": "news",
     "primaryTicker": "0700.HK",
     "relatedTickers": ["3690.HK", "9988.HK"],
-    "mappingNote": "Mapped to Tencent and peer internet platforms.",
+    "mappingNote": "映射到腾讯及其主要互联网平台可比公司。",
     "importanceScore": 50
   },
   {
@@ -32,13 +32,13 @@
     "source": "market_watch",
     "sourceType": "public_news",
     "publishedAt": "2026-03-28T09:00:00+00:00",
-    "headline": "Regional consumption note points to slower channel refill",
-    "summary": "The event is not a filing but raises a near-term watch item for liquor names.",
+    "headline": "消费渠道跟踪显示补库节奏偏慢",
+    "summary": "虽然不是正式公告，但对白酒板块形成了短线风险提示。",
     "url": "https://example.com/news/600519",
     "category": "industry",
     "primaryTicker": "600519.SH",
     "relatedTickers": ["000858.SZ"],
-    "mappingNote": "Mapped as a watchlist risk signal for premium liquor.",
+    "mappingNote": "作为高端白酒观察信号，映射到贵州茅台及可比公司。",
     "importanceScore": 40
   }
 ]

@@ -13,8 +13,8 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
 
   if (!stock) {
     return (
-      <Panel eyebrow="Stock detail" title={ticker}>
-        <EmptyState title="Ticker not found in local data." description="Try 600519.SH, 0700.HK, or 000001.SZ." />
+      <Panel eyebrow="个股详情" title={ticker}>
+        <EmptyState title="本地数据里没有这个代码。" description="可以试试 600519.SH、0700.HK 或 000001.SZ。" />
       </Panel>
     );
   }
@@ -23,32 +23,32 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
     <>
       <PageHeader
         title={`${stock.name} (${stock.ticker})`}
-        description={`${stock.market} | ${stock.sector} | ${stock.bucket} name with local coverage for alerts, events, and related tickers.`}
+        description={`${stock.market} | ${stock.sector} | ${stock.bucket === "holding" ? "持仓" : "观察"}标的，展示与之相关的预警、事件和关联股票。`}
         actions={
           <>
             <Link href="/alerts" className="button button--ghost">
-              Related alerts
+              查看相关预警
             </Link>
             <Link href={`/events/${stock.eventIds[0]}`} className="button">
-              Open event
+              打开事件
             </Link>
           </>
         }
       />
 
       <section className="grid grid--4">
-        <StatCard label="Last price" value={stock.lastPrice} detail={stock.dayMove} tone="medium" />
-        <StatCard label="Risk score" value={stock.riskScore} detail="Derived from linked events" tone="critical" />
-        <StatCard label="Support" value={stock.support} detail="Mock support level" tone="low" />
-        <StatCard label="Resistance" value={stock.resistance} detail="Mock resistance level" tone="high" />
+        <StatCard label="最新价格" value={stock.lastPrice} detail={stock.dayMove} tone="medium" />
+        <StatCard label="风险评分" value={stock.riskScore} detail="由关联事件推导" tone="critical" />
+        <StatCard label="支撑位" value={stock.support} detail="当前演示区间" tone="low" />
+        <StatCard label="压力位" value={stock.resistance} detail="当前演示区间" tone="high" />
       </section>
 
       <div className="detail-grid">
         <div className="detail-stack">
-          <Panel eyebrow="Risk profile" title="What matters right now">
+          <Panel eyebrow="风险画像" title="当前最需要关注的内容">
             <KeyValueGrid items={stock.levels} />
             <div style={{ marginTop: 18 }} className="hero-band">
-              <div className="hero-band__eyebrow">Thesis</div>
+              <div className="hero-band__eyebrow">核心判断</div>
               <div className="hero-band__body">{stock.thesis}</div>
               <div className="hero-band__chips">
                 <span className="chip-static">{stock.catalyst}</span>
@@ -58,7 +58,7 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
             </div>
           </Panel>
 
-          <Panel eyebrow="Recent alerts" title="Ticker-specific alerts">
+          <Panel eyebrow="近期预警" title="该标的相关预警">
             <div className="timeline">
               {alerts.map((alert) => (
                 <div key={alert.id} className="timeline__item">
@@ -66,11 +66,11 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
                     <div className="timeline__headline">
                       <Link href="/alerts">{alert.title}</Link>
                     </div>
-                    <Badge tone={alert.severity}>{alert.severity}</Badge>
+                    <Badge tone={alert.severity}>{alert.severity === "critical" ? "严重" : alert.severity === "high" ? "高" : alert.severity === "medium" ? "中" : "低"}</Badge>
                   </div>
                   <div className="timeline__summary">{alert.thesis}</div>
                   <div className="timeline__meta">
-                    Score {alert.score} | {alert.createdAt}
+                    评分 {alert.score} | {alert.createdAt}
                   </div>
                 </div>
               ))}
@@ -79,7 +79,7 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
         </div>
 
         <div className="detail-stack">
-          <Panel eyebrow="Related names" title="Linked tickers">
+          <Panel eyebrow="关联标的" title="相关股票">
             <div className="chip-row">
               {related.map((item) => (
                 <Link key={item.ticker} href={`/stocks/${item.ticker}`} className="chip-link">
@@ -89,7 +89,7 @@ export default async function StockDetailPage({ params }: { params: { ticker: st
             </div>
           </Panel>
 
-          <Panel eyebrow="Events" title="Recent mapped events">
+          <Panel eyebrow="事件" title="近期映射事件">
             <div className="timeline">
               {events.map((event) => (
                 <div key={event.id} className="timeline__item">
